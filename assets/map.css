@@ -1,0 +1,150 @@
+:root {
+    --bg: #f7f7f5;
+    --surface: #ffffff;
+    --text: #1d1d1f;
+    --muted: #5f6368;
+    --accent: #0b6e99;
+    --border: #e2e2e0;
+    --hover: #f1f3f5;
+    --flag-bg: #fff3bf;
+    --flag-text: #5c4400;
+    --sidebar-w: 380px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #121214;
+        --surface: #1c1c1f;
+        --text: #ececec;
+        --muted: #a0a0a6;
+        --accent: #6cc4ec;
+        --border: #2c2c30;
+        --hover: #26262a;
+        --flag-bg: #4a3d00;
+        --flag-text: #ffe8a3;
+    }
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+
+body {
+    display: flex;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a { color: var(--accent); }
+
+#map { flex: 1; min-width: 0; background: #2f90b0; }
+
+.sidebar {
+    width: var(--sidebar-w);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+}
+
+.sidebar-head { padding: 16px 16px 8px; }
+.sidebar-head h1 { margin: 0; font-size: 1.25rem; }
+.sidebar-head p { margin: 4px 0 8px; color: var(--muted); font-size: 0.9rem; }
+.sidebar-head nav { display: flex; gap: 14px; font-size: 0.9rem; }
+
+.search { padding: 0 16px 8px; }
+.search input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+}
+
+#categories { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 6px; padding: 0 16px 8px; }
+.chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.76rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+.chip::before, #results button::before, .cat::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--dot);
+    border: 1px solid #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+.chip[aria-pressed="false"] { opacity: 0.45; }
+.chip[aria-pressed="false"]::before { background: transparent; }
+
+#count { padding: 4px 16px; color: var(--muted); font-size: 0.8rem; }
+
+#results { flex: 1 0 180px; overflow-y: auto; margin: 0; padding: 0 8px; list-style: none; }
+#results button {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 8px;
+    align-items: center;
+    width: 100%;
+    padding: 6px 8px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+#results button:hover, #results button:focus-visible { background: var(--hover); }
+#results .name { grid-column: 2; }
+#results .where { grid-column: 2; color: var(--muted); font-size: 0.8rem; }
+
+/* Altura fixa evita layout shift (CLS) quando o anúncio carrega. */
+.sidebar-ad { flex: none; height: 250px; padding: 8px; border-top: 1px solid var(--border); overflow: hidden; }
+
+.sidebar-foot { padding: 8px 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.75rem; }
+.sidebar-foot p { margin: 2px 0; }
+
+.popup { font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1d1d1f; }
+.popup strong { display: block; font-size: 15px; padding-right: 16px; }
+.popup-area { color: #5f6368; font-size: 13px; }
+.popup-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.popup-real { font-size: 13px; }
+.cat { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; }
+.flag {
+    padding: 0 6px;
+    border-radius: 4px;
+    background: #fff3bf;
+    color: #5c4400;
+    font-size: 12px;
+}
+
+@media (max-width: 760px) {
+    body { flex-direction: column; height: auto; }
+    #map { height: 65vh; flex: none; }
+    .sidebar { width: 100%; border-left: 0; border-top: 1px solid var(--border); }
+    #results { max-height: 50vh; }
+    .sidebar-ad { height: 100px; }
+}
+
+/* Esconde o bloco enquanto o AdSense não tem anúncio para exibir (ex.: antes da aprovação). */
+ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
+.sidebar-ad:has(ins[data-ad-status="unfilled"]) { display: none; }

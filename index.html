@@ -3,71 +3,41 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Maps — Douglas Ribeiro</title>
-    <meta name="description" content="TODO: descrição do mapa (aparece no Google e no preview de links).">
+    <title>Mapa de GTA VI — mapa interativo de Leonida</title>
+    <meta name="description" content="Mapa interativo de Leonida, o estado de GTA VI, com mais de 1.600 locais, busca, filtros por categoria e os lugares da vida real que inspiraram o jogo.">
     <link rel="canonical" href="https://douglaspribeiro.github.io/maps/">
-    <style>
-        :root {
-            --bg: #f7f7f5;
-            --surface: #ffffff;
-            --text: #1d1d1f;
-            --muted: #5f6368;
-            --border: #e2e2e0;
-            --sidebar-w: 320px;
-        }
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg: #121214;
-                --surface: #1c1c1f;
-                --text: #ececec;
-                --muted: #a0a0a6;
-                --border: #2c2c30;
-            }
-        }
-        * { box-sizing: border-box; }
-        html, body { height: 100%; margin: 0; }
-        body {
-            background: var(--bg);
-            color: var(--text);
-            font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-            display: flex;
-        }
-        #map { flex: 1; min-width: 0; }
-        .sidebar {
-            width: var(--sidebar-w);
-            background: var(--surface);
-            border-left: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-        }
-        .sidebar-content { flex: 1; overflow-y: auto; padding: 16px; }
-        .sidebar-content h1 { margin: 0 0 8px; font-size: 1.2rem; }
-        /* Altura fixa evita layout shift (CLS) quando o anúncio carrega. */
-        .sidebar-ad { height: 250px; padding: 8px; border-top: 1px solid var(--border); overflow: hidden; }
-        .sidebar footer { padding: 8px 16px; font-size: 0.85rem; color: var(--muted); }
-        .sidebar footer a { color: inherit; }
-        @media (max-width: 720px) {
-            body { flex-direction: column; }
-            #map { height: 60vh; flex: none; }
-            .sidebar { width: 100%; border-left: 0; border-top: 1px solid var(--border); }
-            .sidebar-ad { height: 100px; }
-        }
-    </style>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mapa de GTA VI — mapa interativo de Leonida">
+    <meta property="og:description" content="Mais de 1.600 locais de Leonida com busca, filtros e equivalentes na vida real.">
+    <meta property="og:locale" content="pt_BR">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+          integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/map.css">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0090613382135714" crossorigin="anonymous"></script>
 </head>
 <body>
-    <main id="map" aria-label="Mapa">
-        <!-- TODO: renderização do mapa -->
-    </main>
+    <main id="map" aria-label="Mapa de Leonida"></main>
 
     <aside class="sidebar">
-        <div class="sidebar-content">
-            <h1>Maps</h1>
-            <p>TODO: filtros, busca e legenda.</p>
+        <div class="sidebar-head">
+            <h1>Mapa de GTA VI</h1>
+            <p>Mais de 1.600 locais de Leonida, com busca, filtros e os lugares da vida real que inspiraram o jogo.</p>
+            <nav>
+                <a href="locais/">Locais por região</a>
+                <a href="sobre.html">Sobre</a>
+                <a href="/privacy.html">Privacidade</a>
+            </nav>
         </div>
 
+        <div class="search">
+            <input id="search" type="search" placeholder="Buscar local, bairro ou lugar real" aria-label="Buscar locais" autocomplete="off">
+        </div>
+        <div id="categories" aria-label="Filtrar por categoria"></div>
+        <div id="count" role="status">Carregando locais…</div>
+        <ul id="results"></ul>
+
         <section class="sidebar-ad" aria-label="Publicidade">
-            <!-- gh-2 -->
             <ins class="adsbygoogle"
                  style="display:block"
                  data-ad-client="ca-pub-0090613382135714"
@@ -77,9 +47,15 @@
             <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         </section>
 
-        <footer>
-            <a href="/">Projetos</a> · <a href="/privacy.html">Privacidade</a>
+        <footer class="sidebar-foot">
+            <p>Tiles e locais: <a href="https://map.gtadb.org">gtadb.org</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+            <p>Site de fã, não oficial. GTA © Rockstar Games.</p>
         </footer>
     </aside>
+
+    <noscript>O mapa precisa de JavaScript. Veja a <a href="locais/">lista de locais por região</a>.</noscript>
+    <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"
+            integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
+    <script src="assets/map.js"></script>
 </body>
 </html>
