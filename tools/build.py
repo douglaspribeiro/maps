@@ -45,9 +45,34 @@ def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", ascii_text.lower()).strip("-")
 
 
-def category_of(tags: set) -> str:
+# Fallback para locais sem tag: palavra-chave no nome. Ordem importa ("Coffee Shop" é comida, não loja).
+NAME_RULES = [
+    ("hotel", r"hotel|motel|inn|resort|suites|lodge"),
+    ("food", r"restaurant|caf[eé]?|bar|grill|pizza|pizzeria|bakery|sushi|kitchen|diner|juice|coffee|bistro|"
+             r"taqueria|burgers?|lounge|deli|cantina|wines?|food"),
+    ("public", r"police|fire|church|bank|medical|hospital|clinic|school|library|court|hall|guard|lifeguard|"
+               r"post office|prison|jail"),
+    ("transport", r"parking|bridge|tunnel|station|train|bus|garage|auto|cars?|rent|gas|marina|pier|boats?|"
+                  r"dealership|repair|causeway|highway|interchange|port|ferry"),
+    ("leisure", r"park|beach|oceanarium|gallery|club|grandstands|sports|stadium|arena|theat(er|re)|cinema|"
+                r"museum|golf|gym|zoo|aquarium"),
+    ("residential", r"apartments|house|condominiums|condos?|cabin|residence|villas?|estates?|homes|trailer"),
+    ("industry", r"warehouse|factory|plant|industrial|offices?|shipyard|depot"),
+    ("shop", r"shop|store|market|mart|boutique|fashion|pawn|tattoos?|salon|beauty|liquor|pharmacy|smoke|"
+             r"botanica|convenience|outlet|mall|jewel(le)?ry|barber|cleaners|laundromat|plaza"),
+    ("landmark", r"river|lake|creek|canal|bay|hill|national|island|key|point|swamp|lagoon|tower|monument"),
+]
+NAME_RULES = [(cid, re.compile(rf"\b({pattern})\b", re.IGNORECASE)) for cid, pattern in NAME_RULES]
+
+
+def category_of(tags: set, name: str, district: str) -> str:
     for cid, _, match in CATEGORIES:
         if tags & match:
+            return cid
+    if "Raceway" in district:
+        return "leisure"
+    for cid, pattern in NAME_RULES:
+        if pattern.search(name):
             return cid
     return "other"
 
@@ -66,7 +91,7 @@ def load_places(src: Path) -> list:
             "name": parts[0],
             "area": ", ".join(parts[1:-1]),
             "district": district,
-            "cat": category_of(tags),
+            "cat": category_of(tags, parts[0], district),
             "flags": [f for f in FLAGS if f in tags],
             "x": round(coords[0], 1),
             "y": round(coords[1], 1),
