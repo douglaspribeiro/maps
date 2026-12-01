@@ -1,0 +1,9 @@
+GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org
+Copyright (C) 2025-2026 GTADB.ORG and contributors
+Licença: https://creativecommons.org/licenses/by/4.0/
+
+Origem: https://github.com/rolux/gtadb.org, pasta maps/tiles/6/day
+Commit: ab8ea601dbdd5ff508eabf9d54e5f336aa244d00 (2026-11-30)
+
+Modificações: imagens inalteradas; renomeadas de {z}/{z},{y},{x}.jpg
+para o layout XYZ {z+2}/{x}/{y}.jpg (tools/import_gtadb_tiles.py).
